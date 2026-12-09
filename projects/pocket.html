@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pocket · Nady Wagdy</title>
+    <meta
+      name="description"
+      content="Case study: a native Android money tracker with one-tap logging, automatic bills and the Greek 14-payment salary."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="case">
+    <div class="wrap">
+      <a class="back" href="../index.html">← Nady Wagdy</a>
+
+      <header class="hero">
+        <h1>Pocket</h1>
+        <p class="lead">
+          A native Android app for tracking income and spending. It shows what's
+          left this month at a glance, logs everyday expenses in one tap, and
+          adds bills and salary on its own, including the Greek 14-payment
+          salary.
+        </p>
+        <ul class="tags" style="margin-top: 20px">
+          <li>Kotlin</li>
+          <li>Jetpack Compose</li>
+          <li>Material 3</li>
+          <li>Room</li>
+          <li>Coroutines &amp; Flow</li>
+          <li>Android</li>
+        </ul>
+      </header>
+
+      <div class="video">
+        <img
+          src="../assets/pocket/cover.jpg"
+          alt="Pocket's Insights, Home and dark-mode Home screens side by side"
+        />
+      </div>
+      <p class="caption">
+        Insights, Home, and Home in dark mode. All amounts are demo data.
+      </p>
+
+      <section>
+        <h2>The problem</h2>
+        <div class="prose">
+          <p>
+            Most budgeting apps ask for too much: accounts, budgets, bank
+            connections. I wanted something I'd actually open every day, where
+            logging a coffee takes one tap and the main question, "how much do I
+            have left this month?", is answered on the first screen.
+          </p>
+          <p>
+            Salaries in Greece also don't fit the usual monthly model. They're
+            paid 14 times a year: twelve monthly payments, half a salary at
+            Easter, half in summer and a full one at Christmas. Easter moves
+            every year, so no off-the-shelf app handled it.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>What it does</h2>
+        <div class="gallery phones">
+          <figure>
+            <img src="../assets/pocket/home.jpg" alt="Home screen with the month's balance, quick add chips and recent transactions" loading="lazy" />
+            <figcaption>What's left this month, quick adds and recent activity.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/pocket/recurring.jpg" alt="Recurring screen with the 14-payment salary chart and monthly bills" loading="lazy" />
+            <figcaption>The 14-payment salary and bills that add themselves.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/pocket/insights.jpg" alt="Insights screen with a category donut, six-month bars and a trend insight" loading="lazy" />
+            <figcaption>Spending by category, the last six months, and what changed.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/pocket/intro.jpg" alt="First-open tutorial page explaining one-tap quick adds" loading="lazy" />
+            <figcaption>A short tutorial on first open.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section>
+        <h2>Architecture</h2>
+        <div class="flow">
+          <div class="node">
+            <h3>Compose UI</h3>
+            <p>
+              One screen per feature, built from a small set of shared
+              components that follow the design system.
+            </p>
+          </div>
+          <div class="node">
+            <h3>ViewModels</h3>
+            <p>
+              Combine database flows and user filters into a single immutable
+              state per screen.
+            </p>
+          </div>
+          <div class="node">
+            <h3>Repository + Room</h3>
+            <p>
+              The only place that writes. Exposes reactive queries, so every
+              screen updates as soon as data changes.
+            </p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: 18px">
+          <p>
+            Everything stays on the device. There's no backend and no account,
+            so the app works offline and opens instantly. Recurring entries are
+            generated when the app opens, catching up on any days or months
+            that passed while it was closed.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Engineering highlights</h2>
+        <ul class="highlights">
+          <li>
+            <h3>Greek 14-payment salary</h3>
+            <p>
+              Works out each year's payment dates, including the Easter bonus,
+              which follows Orthodox Easter (computed with the Meeus algorithm).
+              Bonuses follow the monthly salary until you change them yourself.
+              Unit tests cover the Easter dates and the full yearly total.
+            </p>
+          </li>
+          <li>
+            <h3>Catch-up that never duplicates</h3>
+            <p>
+              Each generated entry has a unique key such as
+              <code>rule:3:2026-12</code>. Inserts that hit an existing key are
+              ignored, so opening the app twice, or after a month away, always
+              produces exactly one entry per payment.
+            </p>
+          </li>
+          <li>
+            <h3>One-tap logging with undo</h3>
+            <p>
+              Quick adds log instantly with an Undo snackbar. Holding one opens
+              a sheet with amounts you've used recently in that category. Any
+              new entry can be saved as a quick add.
+            </p>
+          </li>
+          <li>
+            <h3>Feels premium</h3>
+            <p>
+              Amounts count up to their new value, charts grow in, screens slide,
+              and every action has its own haptic feedback. Money is stored as
+              whole cents, and the count-up animates progress rather than the
+              amount itself, so totals never show rounding errors.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Source code</h2>
+        <p class="note">
+          The repository is private. I'm happy to walk through the code in an
+          interview.
+        </p>
+      </section>
+
+      <footer>
+        <a href="../index.html">← Back to Nady Wagdy</a>
+      </footer>
+    </div>
+  </body>
+</html>

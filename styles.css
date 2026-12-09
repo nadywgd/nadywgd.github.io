@@ -147,6 +147,10 @@ section > h2 {
   color: inherit;
 }
 
+.project + .project {
+  margin-top: 20px;
+}
+
 .project:hover {
   border-color: var(--accent);
   text-decoration: none;
@@ -272,7 +276,9 @@ footer {
   box-shadow: var(--shadow);
 }
 
-.video video {
+.video video,
+.video img {
+  display: block;
   width: 100%;
 }
 
@@ -307,6 +313,15 @@ footer {
   border-radius: 10px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+
+.gallery.phones {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gallery.phones img {
+  aspect-ratio: 9 / 20;
+  border-radius: 18px;
 }
 
 .gallery figcaption {
@@ -384,6 +399,10 @@ footer {
   .gallery.three,
   .flow {
     grid-template-columns: 1fr;
+  }
+
+  .gallery.phones {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .job {
