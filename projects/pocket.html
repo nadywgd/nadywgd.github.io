@@ -6,7 +6,7 @@
     <title>Pocket · Nady Wagdy</title>
     <meta
       name="description"
-      content="Case study: a native Android money tracker with one-tap logging, automatic bills and the Greek 14-payment salary."
+      content="Pocket: the Android app I built to keep track of my own money, with one-tap logging and the Greek 14-payment salary built in."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,10 +23,8 @@
       <header class="hero">
         <h1>Pocket</h1>
         <p class="lead">
-          A native Android app for tracking income and spending. It shows what's
-          left this month at a glance, logs everyday expenses in one tap, and
-          adds bills and salary on its own, including the Greek 14-payment
-          salary.
+          A simple Android app I built to track my money. It shows how much I
+          have left this month and adds my salary and bills for me.
         </p>
         <ul class="tags" style="margin-top: 20px">
           <li>Kotlin</li>
@@ -45,23 +43,20 @@
         />
       </div>
       <p class="caption">
-        Insights, Home, and Home in dark mode. All amounts are demo data.
+        Insights, Home, and Home in dark mode. The numbers are made up.
       </p>
 
       <section>
-        <h2>The problem</h2>
+        <h2>Why I built it</h2>
         <div class="prose">
           <p>
-            Most budgeting apps ask for too much: accounts, budgets, bank
-            connections. I wanted something I'd actually open every day, where
-            logging a coffee takes one tap and the main question, "how much do I
-            have left this month?", is answered on the first screen.
+            Other budgeting apps felt like too much work. I only wanted to know
+            how much I had left until payday.
           </p>
           <p>
-            Salaries in Greece also don't fit the usual monthly model. They're
-            paid 14 times a year: twelve monthly payments, half a salary at
-            Easter, half in summer and a full one at Christmas. Easter moves
-            every year, so no off-the-shelf app handled it.
+            In Greece many of us also get paid 14 times a year, with extra pay
+            at Easter, in summer and at Christmas. No app I tried handled that,
+            so Pocket can, if you turn it on.
           </p>
         </div>
       </section>
@@ -71,94 +66,69 @@
         <div class="gallery phones">
           <figure>
             <img src="../assets/pocket/home.jpg" alt="Home screen with the month's balance, quick add chips and recent transactions" loading="lazy" />
-            <figcaption>What's left this month, quick adds and recent activity.</figcaption>
+            <figcaption>What's left this month.</figcaption>
           </figure>
           <figure>
             <img src="../assets/pocket/recurring.jpg" alt="Recurring screen with the 14-payment salary chart and monthly bills" loading="lazy" />
-            <figcaption>The 14-payment salary and bills that add themselves.</figcaption>
+            <figcaption>Salary and bills, added for me.</figcaption>
           </figure>
           <figure>
             <img src="../assets/pocket/insights.jpg" alt="Insights screen with a category donut, six-month bars and a trend insight" loading="lazy" />
-            <figcaption>Spending by category, the last six months, and what changed.</figcaption>
+            <figcaption>Where my money goes.</figcaption>
           </figure>
           <figure>
             <img src="../assets/pocket/intro.jpg" alt="First-open tutorial page explaining one-tap quick adds" loading="lazy" />
-            <figcaption>A short tutorial on first open.</figcaption>
+            <figcaption>A short intro on first open.</figcaption>
           </figure>
         </div>
       </section>
 
       <section>
-        <h2>Architecture</h2>
+        <h2>How it works</h2>
         <div class="flow">
           <div class="node">
-            <h3>Compose UI</h3>
-            <p>
-              One screen per feature, built from a small set of shared
-              components that follow the design system.
-            </p>
+            <h3>Screens</h3>
+            <p>Jetpack Compose, built from a few shared components.</p>
           </div>
           <div class="node">
             <h3>ViewModels</h3>
-            <p>
-              Combine database flows and user filters into a single immutable
-              state per screen.
-            </p>
+            <p>Turn the data into one simple state per screen.</p>
           </div>
           <div class="node">
-            <h3>Repository + Room</h3>
-            <p>
-              The only place that writes. Exposes reactive queries, so every
-              screen updates as soon as data changes.
-            </p>
+            <h3>Room database</h3>
+            <p>Stores everything on the phone. Screens update right away.</p>
           </div>
         </div>
         <div class="prose" style="margin-top: 18px">
           <p>
-            Everything stays on the device. There's no backend and no account,
-            so the app works offline and opens instantly. Recurring entries are
-            generated when the app opens, catching up on any days or months
-            that passed while it was closed.
+            No server and no sign-up. When the app opens, it adds any salary or
+            bills that came due while it was closed.
           </p>
         </div>
       </section>
 
       <section>
-        <h2>Engineering highlights</h2>
+        <h2>Highlights</h2>
         <ul class="highlights">
           <li>
-            <h3>Greek 14-payment salary</h3>
+            <h3>Greek salary, if you want it</h3>
             <p>
-              Works out each year's payment dates, including the Easter bonus,
-              which follows Orthodox Easter (computed with the Meeus algorithm).
-              Bonuses follow the monthly salary until you change them yourself.
-              Unit tests cover the Easter dates and the full yearly total.
+              Optional. Turn it on and the app adds all 14 payments, including
+              the Easter bonus, which moves every year with Orthodox Easter.
             </p>
           </li>
           <li>
-            <h3>Catch-up that never duplicates</h3>
+            <h3>No duplicates</h3>
             <p>
-              Each generated entry has a unique key such as
-              <code>rule:3:2026-12</code>. Inserts that hit an existing key are
-              ignored, so opening the app twice, or after a month away, always
-              produces exactly one entry per payment.
+              Each automatic payment has a unique key, so rent is never added
+              twice, however often the app opens.
             </p>
           </li>
           <li>
-            <h3>One-tap logging with undo</h3>
+            <h3>One-tap logging</h3>
             <p>
-              Quick adds log instantly with an Undo snackbar. Holding one opens
-              a sheet with amounts you've used recently in that category. Any
-              new entry can be saved as a quick add.
-            </p>
-          </li>
-          <li>
-            <h3>Feels premium</h3>
-            <p>
-              Amounts count up to their new value, charts grow in, screens slide,
-              and every action has its own haptic feedback. Money is stored as
-              whole cents, and the count-up animates progress rather than the
-              amount itself, so totals never show rounding errors.
+              Tap Coffee and it's logged, with Undo. Hold it to change the
+              amount.
             </p>
           </li>
         </ul>
